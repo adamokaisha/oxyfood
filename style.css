@@ -1,0 +1,42 @@
+body{
+  margin:0;
+  font-family:Segoe UI;
+  background:#050705;
+  color:white;
+}
+
+.card{
+  background:#161616;
+  padding:15px;
+  border-radius:12px;
+}
+
+button{
+  background:#00ff88;
+  border:none;
+  padding:8px;
+  border-radius:8px;
+  cursor:pointer;
+}
+
+#cartIcon{
+  position:fixed;
+  top:20px;
+  right:20px;
+  background:#00ff88;
+  color:black;
+  padding:10px;
+  border-radius:50px;
+  cursor:pointer;
+}
+
+#cartPanel{
+  position:fixed;
+  right:0;
+  top:0;
+  width:320px;
+  height:100%;
+  background:#0f1620;
+  display:none;
+  padding:20px;
+}

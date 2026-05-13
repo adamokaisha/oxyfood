@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Goo Green Admin</title>
+
+<style>
+
+/* GLOBAL */
+*{
+  box-sizing: border-box;
+}
+
+body{
+  margin:0;
+  font-family:'Segoe UI',sans-serif;
+  background:
+    radial-gradient(circle at top left,#13222e,#0a0f14 40%),
+    radial-gradient(circle at bottom right,#003b2f,#0a0f14 50%);
+  color:white;
+  min-height:100vh;
+}
+
+/* TOP HEADER */
+.topbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:20px 30px;
+  background:rgba(255,255,255,0.05);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid rgba(255,255,255,0.1);
+  position:sticky;
+  top:0;
+}
+
+.logo{
+  font-size:24px;
+  font-weight:bold;
+  color:#00ff88;
+  letter-spacing:1px;
+}
+
+.stats{
+  display:flex;
+  gap:15px;
+}
+
+.stat-box{
+  background:rgba(255,255,255,0.06);
+  padding:10px 18px;
+  border-radius:12px;
+  border:1px solid rgba(255,255,255,0.08);
+  box-shadow:0 0 12px rgba(0,255,136,0.08);
+}
+
+/* LOGIN */
+.login-box{
+  width:350px;
+  margin:120px auto;
+  background:rgba(255,255,255,0.06);
+  backdrop-filter:blur(15px);
+  padding:40px;
+  border-radius:20px;
+  text-align:center;
+  box-shadow:0 0 30px rgba(0,0,0,0.4);
+}
+
+.login-box h2{
+  color:#00ff88;
+  margin-bottom:20px;
+}
+
+input{
+  width:100%;
+  padding:14px;
+  margin-top:15px;
+  border:none;
+  border-radius:12px;
+  background:#1b2633;
+  color:white;
+  outline:none;
+  transition:0.2s;
+}
+
+input:focus{
+  box-shadow:0 0 12px #00ff88;
+}
+
+/* BUTTONS */
+button{
+  padding:12px 18px;
+  border:none;
+  border-radius:12px;
+  cursor:pointer;
+  font-weight:bold;
+  transition:0.25s;
+}
+
+button:hover{
+  transform:translateY(-2px) scale(1.03);
+}
+
+/* LOGIN BUTTON */
+.login-btn{
+  margin-top:20px;
+  width:100%;
+  background:linear-gradient(135deg,#00ff88,#00c853);
+  color:black;
+  box-shadow:0 0 20px rgba(0,255,136,0.3);
+}
+
+/* DASHBOARD */
+#dashboard{
+  padding:20px;
+}
+
+/* SECTION TITLE */
+.section-title{
+  color:#00ff88;
+  margin:20px 10px;
+  font-size:22px;
+}
+
+/* ORDER CARDS */
+.card{
+  background:rgba(255,255,255,0.06);
+  backdrop-filter:blur(10px);
+  margin:15px 0;
+  padding:20px;
+  border-radius:18px;
+  border:1px solid rgba(255,255,255,0.08);
+  box-shadow:
+    0 4px 15px rgba(0,0,0,0.4),
+    0 0 10px rgba(0,255,136,0.05);
+  transition:0.25s;
+}
+
+.card:hover{
+  transform:translateY(-4px);
+  box-shadow:
+    0 6px 20px rgba(0,0,0,0.5),
+    0 0 18px rgba(0,255,136,0.15);
+}
+
+.card h3{
+  margin-top:0;
+  color:#00ff88;
+}
+
+.card p{
+  color:#d7d7d7;
+  margin:8px 0;
+}
+
+/* STATUS BUTTONS */
+.btn{
+  margin-top:10px;
+  margin-right:8px;
+  min-width:110px;
+}
+
+.btn-preparing{
+  background:linear-gradient(135deg,#ff9800,#ffb74d);
+  color:black;
+}
+
+.btn-served{
+  background:linear-gradient(135deg,#00c853,#69f0ae);
+  color:black;
+}
+
+/* SMALL GLOW */
+.glow{
+  box-shadow:0 0 15px rgba(0,255,136,0.25);
+}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{
+  width:8px;
+}
+
+::-webkit-scrollbar-thumb{
+  background:#00c853;
+  border-radius:10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div class="login-box" id="loginBox">
+  <h2>Admin Login</h2>
+
+  <input type="password" id="password" placeholder="Enter password">
+  <br>
+
+  <button class="login-btn" onclick="login()">Login</button>
+
+  <p id="error" style="color:red;"></p>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashboard" style="display:none;">
+
+  <style>
+
+/* GLOBAL */
+*{
+  box-sizing: border-box;
+}
+
+body{
+  margin:0;
+  font-family:'Segoe UI',sans-serif;
+  background:
+    radial-gradient(circle at top left,#13222e,#0a0f14 40%),
+    radial-gradient(circle at bottom right,#003b2f,#0a0f14 50%);
+  color:white;
+  min-height:100vh;
+}
+
+/* TOP HEADER */
+.topbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:20px 30px;
+  background:rgba(255,255,255,0.05);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid rgba(255,255,255,0.1);
+  position:sticky;
+  top:0;
+}
+
+.logo{
+  font-size:24px;
+  font-weight:bold;
+  color:#00ff88;
+  letter-spacing:1px;
+}
+
+.stats{
+  display:flex;
+  gap:15px;
+}
+
+.stat-box{
+  background:rgba(255,255,255,0.06);
+  padding:10px 18px;
+  border-radius:12px;
+  border:1px solid rgba(255,255,255,0.08);
+  box-shadow:0 0 12px rgba(0,255,136,0.08);
+}
+
+/* LOGIN */
+.login-box{
+  width:350px;
+  margin:120px auto;
+  background:rgba(255,255,255,0.06);
+  backdrop-filter:blur(15px);
+  padding:40px;
+  border-radius:20px;
+  text-align:center;
+  box-shadow:0 0 30px rgba(0,0,0,0.4);
+}
+
+.login-box h2{
+  color:#00ff88;
+  margin-bottom:20px;
+}
+
+input{
+  width:100%;
+  padding:14px;
+  margin-top:15px;
+  border:none;
+  border-radius:12px;
+  background:#1b2633;
+  color:white;
+  outline:none;
+  transition:0.2s;
+}
+
+input:focus{
+  box-shadow:0 0 12px #00ff88;
+}
+
+/* BUTTONS */
+button{
+  padding:12px 18px;
+  border:none;
+  border-radius:12px;
+  cursor:pointer;
+  font-weight:bold;
+  transition:0.25s;
+}
+
+button:hover{
+  transform:translateY(-2px) scale(1.03);
+}
+
+/* LOGIN BUTTON */
+.login-btn{
+  margin-top:20px;
+  width:100%;
+  background:linear-gradient(135deg,#00ff88,#00c853);
+  color:black;
+  box-shadow:0 0 20px rgba(0,255,136,0.3);
+}
+
+/* DASHBOARD */
+#dashboard{
+  padding:20px;
+}
+
+/* SECTION TITLE */
+.section-title{
+  color:#00ff88;
+  margin:20px 10px;
+  font-size:22px;
+}
+
+/* ORDER CARDS */
+.card{
+  background:rgba(255,255,255,0.06);
+  backdrop-filter:blur(10px);
+  margin:15px 0;
+  padding:20px;
+  border-radius:18px;
+  border:1px solid rgba(255,255,255,0.08);
+  box-shadow:
+    0 4px 15px rgba(0,0,0,0.4),
+    0 0 10px rgba(0,255,136,0.05);
+  transition:0.25s;
+}
+
+.card:hover{
+  transform:translateY(-4px);
+  box-shadow:
+    0 6px 20px rgba(0,0,0,0.5),
+    0 0 18px rgba(0,255,136,0.15);
+}
+
+.card h3{
+  margin-top:0;
+  color:#00ff88;
+}
+
+.card p{
+  color:#d7d7d7;
+  margin:8px 0;
+}
+
+/* STATUS BUTTONS */
+.btn{
+  margin-top:10px;
+  margin-right:8px;
+  min-width:110px;
+}
+
+.btn-preparing{
+  background:linear-gradient(135deg,#ff9800,#ffb74d);
+  color:black;
+}
+
+.btn-served{
+  background:linear-gradient(135deg,#00c853,#69f0ae);
+  color:black;
+}
+
+/* SMALL GLOW */
+.glow{
+  box-shadow:0 0 15px rgba(0,255,136,0.25);
+}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{
+  width:8px;
+}
+
+::-webkit-scrollbar-thumb{
+  background:#00c853;
+  border-radius:10px;
+}
+
+</style>
+
+  <div id="data"></div>
+
+</div>
+
+<!-- FIREBASE + SCRIPT -->
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+
+<script>
+
+const firebaseConfig = {
+  apiKey: "AIzaSyA9hlqqNbT64CqO5Y3nZE0HG0iOrmwjp1M",
+  authDomain: "goo-green-restaurant-dfb12.firebaseapp.com",
+  projectId: "goo-green-restaurant-dfb12",
+  storageBucket: "goo-green-restaurant-dfb12.firebasestorage.app",
+  messagingSenderId: "587004470655",
+  appId: "1:587004470655:web:07967f6becaf982db2e64a"
+};
+
+firebase.initializeApp(firebaseConfig);
+const db = firebase.firestore();
+
+/* LOGIN */
+function login(){
+  const pass = document.getElementById("password").value;
+
+  if(pass === "1234"){
+    document.getElementById("loginBox").style.display = "none";
+    document.getElementById("dashboard").style.display = "block";
+
+    loadOrders();
+  } else {
+    document.getElementById("error").innerText = "Wrong password";
+  }
+}
+
+/* LOAD ORDERS */
+function loadOrders(){
+
+  const dataDiv = document.getElementById("data");
+
+  db.collection("orders")
+  .orderBy("time","desc")
+  .onSnapshot(snapshot => {
+
+    dataDiv.innerHTML = "<h2>Food Orders</h2>";
+
+    snapshot.forEach(doc => {
+      const d = doc.data();
+
+      dataDiv.innerHTML += `
+        <div class="card">
+          <h3>${d.item}</h3>
+          <p>Name: ${d.name}</p>
+          <p>Phone: ${d.phone}</p>
+          <p>Status: ${d.status}</p>
+
+          <button onclick="updateStatus('${doc.id}','Preparing')">Preparing</button>
+          <button onclick="updateStatus('${doc.id}','Served')">Served</button>
+        </div>
+      `;
+    });
+
+  });
+}
+
+/* UPDATE STATUS */
+function updateStatus(id, status){
+  db.collection("orders").doc(id).update({
+    status: status
+  });
+}
+
+</script>
+
+</body>
+</html>
